@@ -5,13 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChapterPop — Smart PDF TOC Splitter</title>
 
-  <!-- Google Fonts: Inter & Fredoka for a modern, cute, tactile look -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fonts locali (Inter & Fredoka) -->
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('lib/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fredoka';
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url('lib/fonts/fredoka-latin-wght-normal.woff2') format('woff2');
+    }
+  </style>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (Play CDN salvato in locale) -->
+  <script src="lib/tailwindcss.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -47,11 +60,11 @@
   </script>
 
   <!-- PDF.js v3.11.174 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="lib/pdf.min.js"></script>
   <!-- pdf-lib v1.17.1 -->
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="lib/pdf-lib.min.js"></script>
   <!-- JSZip v3.10.1 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="lib/jszip.min.js"></script>
 
   <style>
     /* ============================================================
@@ -495,7 +508,7 @@
   <script>
     // Configure PDF.js worker
     pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      'lib/pdf.worker.min.js';
 
     /* ------------------------------------------------------------
        1. THEME MANAGEMENT (Auto / Light / Dark + localStorage)
